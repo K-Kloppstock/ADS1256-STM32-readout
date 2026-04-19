@@ -1,0 +1,490 @@
+object Main: TMain
+  Left = 450
+  Height = 611
+  Top = 177
+  Width = 1084
+  Caption = 'ADS1256 - STM32 - Readout'
+  ClientHeight = 611
+  ClientWidth = 1084
+  OnCreate = FormCreate
+  LCLVersion = '2.0.8.0'
+  object Button1: TButton
+    Left = 26
+    Height = 25
+    Top = 16
+    Width = 138
+    Caption = 'Config Port'
+    OnClick = Button1Click
+    TabOrder = 0
+  end
+  object Label1: TLabel
+    Left = 16
+    Height = 15
+    Top = 48
+    Width = 84
+    Caption = 'No port defined'
+    ParentColor = False
+  end
+  object Button2: TButton
+    Left = 26
+    Height = 25
+    Top = 96
+    Width = 138
+    Caption = 'Open Port ( Start )'
+    OnClick = Button2Click
+    TabOrder = 1
+  end
+  object Button4: TButton
+    Left = 26
+    Height = 24
+    Top = 128
+    Width = 138
+    Caption = 'Close Port ( Stop )'
+    OnClick = Button4Click
+    TabOrder = 2
+  end
+  object CheckBox_Raw: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 456
+    Width = 94
+    Caption = 'Add Raw Data'
+    TabOrder = 3
+  end
+  object CheckBox_CH0: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 200
+    Width = 43
+    Caption = 'CH0'
+    TabOrder = 4
+  end
+  object CheckBox_CH1: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 232
+    Width = 43
+    Caption = 'CH1'
+    OnChange = CheckBox_CH1Change
+    TabOrder = 5
+  end
+  object CheckBox_CH2: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 264
+    Width = 43
+    Caption = 'CH2'
+    TabOrder = 6
+  end
+  object CheckBox_CH3: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 296
+    Width = 43
+    Caption = 'CH3'
+    TabOrder = 7
+  end
+  object CheckBox_CH4: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 328
+    Width = 43
+    Caption = 'CH4'
+    TabOrder = 8
+  end
+  object CheckBox_CH5: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 360
+    Width = 43
+    Caption = 'CH5'
+    TabOrder = 9
+  end
+  object CheckBox_CH6: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 392
+    Width = 43
+    Caption = 'CH6'
+    TabOrder = 10
+  end
+  object CheckBox_CH7: TCheckBox
+    Left = 32
+    Height = 19
+    Top = 424
+    Width = 43
+    Caption = 'CH7'
+    TabOrder = 11
+  end
+  object PageControl1: TPageControl
+    Left = 224
+    Height = 600
+    Top = 8
+    Width = 848
+    ActivePage = TabSheet4
+    TabIndex = 3
+    TabOrder = 12
+    object TabSheet1: TTabSheet
+      Caption = 'Data'
+      ClientHeight = 572
+      ClientWidth = 840
+      object StringGrid1: TStringGrid
+        Left = 0
+        Height = 560
+        Top = 0
+        Width = 840
+        AutoAdvance = aaDown
+        ColCount = 10
+        DefaultColWidth = 80
+        FixedCols = 0
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goAutoAddRows, goSmoothScroll]
+        RowCount = 2
+        ScrollBars = ssVertical
+        TabOrder = 0
+        Cells = (
+          10
+          0
+          0
+          'TimeStap'
+          1
+          0
+          'CH0'
+          2
+          0
+          'CH1'
+          3
+          0
+          'CH2'
+          4
+          0
+          'CH3'
+          5
+          0
+          'CH4'
+          6
+          0
+          'CH5'
+          7
+          0
+          'CH6'
+          8
+          0
+          'CH7'
+          9
+          0
+          'Unix Time'
+        )
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = 'Diagram'
+      ClientHeight = 572
+      ClientWidth = 744
+      object PaintBox1: TPaintBox
+        Left = 8
+        Height = 550
+        Top = 8
+        Width = 720
+        OnPaint = PaintBox1Paint
+      end
+    end
+    object TabSheet3: TTabSheet
+      Caption = 'Raw Data'
+      ClientHeight = 572
+      ClientWidth = 744
+      object Memo1: TMemo
+        Left = 8
+        Height = 528
+        Top = 8
+        Width = 720
+        Lines.Strings = (
+          'Memo1'
+        )
+        TabOrder = 0
+      end
+      object Label3: TLabel
+        Left = 8
+        Height = 15
+        Top = 544
+        Width = 180
+        Caption = 'Memo gets cleared every 100 lines'
+        ParentColor = False
+      end
+    end
+    object TabSheet4: TTabSheet
+      Caption = 'Info'
+      ClientHeight = 572
+      ClientWidth = 840
+      object Memo2: TMemo
+        Left = 32
+        Height = 138
+        Top = 34
+        Width = 686
+        Lines.Strings = (
+          'Info on ADS1256 with STM3 - RS232 Board'
+          ''
+          'Program is set to search for first integer to assign Channel'
+          'Second integer is start of voltage, voltage is normally transmitted as 123456.78uV'
+          'Program will cut out 5 last digits (  .78uV )to get integer for diagram'
+          ''
+          'Project : https://github.com/K-Kloppstock/ADS1256-STM32-readout'
+        )
+        OnChange = Memo2Change
+        ReadOnly = True
+        TabOrder = 0
+      end
+    end
+  end
+  object Edit_CH0: TEdit
+    Left = 80
+    Height = 23
+    Top = 196
+    Width = 80
+    TabOrder = 13
+    Text = 'CH0'
+  end
+  object Edit_CH1: TEdit
+    Left = 80
+    Height = 23
+    Top = 228
+    Width = 80
+    TabOrder = 14
+    Text = 'CH1'
+  end
+  object Edit_CH2: TEdit
+    Left = 80
+    Height = 23
+    Top = 260
+    Width = 80
+    TabOrder = 15
+    Text = 'CH2'
+  end
+  object Edit_CH3: TEdit
+    Left = 80
+    Height = 23
+    Top = 292
+    Width = 80
+    TabOrder = 16
+    Text = 'CH3'
+  end
+  object Edit_CH4: TEdit
+    Left = 80
+    Height = 23
+    Top = 324
+    Width = 80
+    TabOrder = 17
+    Text = 'CH4'
+  end
+  object Edit_CH5: TEdit
+    Left = 80
+    Height = 23
+    Top = 356
+    Width = 80
+    TabOrder = 18
+    Text = 'CH5'
+  end
+  object Edit_CH6: TEdit
+    Left = 80
+    Height = 23
+    Top = 388
+    Width = 80
+    TabOrder = 19
+    Text = 'CH6'
+  end
+  object Edit_CH7: TEdit
+    Left = 80
+    Height = 23
+    Top = 420
+    Width = 80
+    TabOrder = 20
+    Text = 'CH7'
+  end
+  object Panel_CH0: TPanel
+    Left = 168
+    Height = 23
+    Top = 196
+    Width = 23
+    Color = clRed
+    ParentColor = False
+    TabOrder = 21
+    OnDblClick = Panel_CH0DblClick
+  end
+  object Panel_CH1: TPanel
+    Left = 168
+    Height = 23
+    Top = 228
+    Width = 23
+    Color = clYellow
+    ParentColor = False
+    TabOrder = 22
+    OnDblClick = Panel_CH1DblClick
+  end
+  object Panel_CH2: TPanel
+    Left = 168
+    Height = 23
+    Top = 260
+    Width = 23
+    Color = clLime
+    ParentColor = False
+    TabOrder = 23
+    OnDblClick = Panel_CH2DblClick
+  end
+  object Panel_CH3: TPanel
+    Left = 168
+    Height = 23
+    Top = 292
+    Width = 23
+    Color = clBlue
+    ParentColor = False
+    TabOrder = 24
+    OnDblClick = Panel_CH3DblClick
+  end
+  object Panel_CH4: TPanel
+    Left = 168
+    Height = 23
+    Top = 324
+    Width = 23
+    Color = clFuchsia
+    ParentColor = False
+    TabOrder = 25
+    OnDblClick = Panel_CH4DblClick
+  end
+  object Panel_CH5: TPanel
+    Left = 168
+    Height = 23
+    Top = 356
+    Width = 23
+    Color = clAqua
+    ParentColor = False
+    TabOrder = 26
+    OnDblClick = Panel_CH5DblClick
+  end
+  object Panel_CH6: TPanel
+    Left = 168
+    Height = 23
+    Top = 388
+    Width = 23
+    Color = clGreen
+    ParentColor = False
+    TabOrder = 27
+    OnDblClick = Panel_CH6DblClick
+  end
+  object Panel_CH7: TPanel
+    Left = 168
+    Height = 23
+    Top = 420
+    Width = 23
+    Color = clMaroon
+    ParentColor = False
+    TabOrder = 28
+    OnDblClick = Panel_CH7DblClick
+  end
+  object Button3: TButton
+    Left = 26
+    Height = 26
+    Top = 160
+    Width = 138
+    Caption = 'Stop and  Save '
+    OnClick = Button3Click
+    TabOrder = 29
+  end
+  object ComboBox1: TComboBox
+    Left = 40
+    Height = 23
+    Top = 480
+    Width = 138
+    ItemHeight = 15
+    ItemIndex = 0
+    Items.Strings = (
+      'Diagram 720 points'
+      'Diagram 72 points'
+      'Diagram 7 points'
+    )
+    OnChange = ComboBox1Change
+    TabOrder = 30
+    Text = 'Diagram 720 points'
+  end
+  object Label2: TLabel
+    Left = 16
+    Height = 15
+    Top = 72
+    Width = 201
+    Caption = 'ADS1256+STM3 standard 115200 Baud'
+    ParentColor = False
+  end
+  object Label4: TLabel
+    Left = 32
+    Height = 15
+    Top = 512
+    Width = 125
+    Caption = 'Log intervall in Seconds'
+    ParentColor = False
+  end
+  object Edit1: TEdit
+    Left = 40
+    Height = 23
+    Top = 536
+    Width = 80
+    NumbersOnly = True
+    TabOrder = 31
+    Text = '1'
+  end
+  object LazSerial1: TLazSerial
+    Active = False
+    BaudRate = br115200
+    DataBits = db8bits
+    Parity = pNone
+    FlowControl = fcNone
+    StopBits = sbOne
+    SynSer.Tag = 0
+    SynSer.Handle = -1
+    SynSer.RaiseExcept = False
+    SynSer.TestDSR = False
+    SynSer.TestCTS = False
+    SynSer.MaxLineLength = 0
+    SynSer.DeadlockTimeout = 30000
+    SynSer.LinuxLock = False
+    SynSer.ConvertLineEnd = False
+    SynSer.AtTimeout = 1000
+    SynSer.InterPacketTimeout = True
+    Device = 'COM2'
+    RcvLineCRLF = False
+    OnRxData = LazSerial1RxData
+    OnStatus = LazSerial1Status
+    left = 96
+    top = 560
+  end
+  object SaveDialog1: TSaveDialog
+    DefaultExt = '.csv'
+    Filter = '.csv|.csv'
+    left = 160
+    top = 560
+  end
+  object ColorDialog1: TColorDialog
+    Color = clBlack
+    CustomColors.Strings = (
+      'ColorA=000000'
+      'ColorB=000080'
+      'ColorC=008000'
+      'ColorD=008080'
+      'ColorE=800000'
+      'ColorF=800080'
+      'ColorG=808000'
+      'ColorH=808080'
+      'ColorI=C0C0C0'
+      'ColorJ=0000FF'
+      'ColorK=00FF00'
+      'ColorL=00FFFF'
+      'ColorM=FF0000'
+      'ColorN=FF00FF'
+      'ColorO=FFFF00'
+      'ColorP=FFFFFF'
+      'ColorQ=C0DCC0'
+      'ColorR=F0CAA6'
+      'ColorS=F0FBFF'
+      'ColorT=A4A0A0'
+    )
+    left = 32
+    top = 560
+  end
+end
